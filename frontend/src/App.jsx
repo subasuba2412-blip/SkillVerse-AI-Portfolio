@@ -1,8 +1,9 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import "./index.css";
 
-import SkillScene from "./three/SkillScene";
-import UniverseBackground from "./three/UniverseBackground";
+const SkillScene = lazy(() => import("./three/SkillScene"));
+const UniverseBackground = lazy(() => import("./three/UniverseBackground"));
+
 import PortfolioChatbot from "./components/PortfolioChatbot";
 
 function App() {
@@ -58,7 +59,9 @@ const projects = [
 
   return (
     <div className="app">
-      <UniverseBackground />
+      <Suspense fallback={null}>
+        <UniverseBackground />
+      </Suspense>
       {/* NAVBAR */}
       <nav className="navbar">
         <a className="logo" href="#home" aria-label="SkillVerse AI home">
@@ -253,7 +256,15 @@ const projects = [
           </div>
 
           <div className="skill-scene-wrapper">
+            <Suspense
+              fallback={
+                <div className="skills-fallback-grid">
+                  <p>Loading 3D Skill Universe...</p>
+                </div>
+              }
+            >
             <SkillScene />
+            </Suspense>
           </div>
 
           <div className="skills-fallback-grid">
