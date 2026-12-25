@@ -1,8 +1,13 @@
-
-import express from "express";
+﻿import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+
+import {
+  projects,
+  certificates,
+  portfolioInfo,
+} from "../frontend/src/data/portfolioData.js";
 
 dotenv.config();
 
@@ -11,6 +16,7 @@ const app = express();
 app.use(cors({
   origin: process.env.FRONTEND_URL || "http://localhost:5173"
 }));
+
 app.use(express.json());
 
 if (!process.env.GEMINI_API_KEY) {
@@ -21,6 +27,12 @@ if (!process.env.GEMINI_API_KEY) {
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
+
+const portfolioKnowledge = JSON.stringify({
+  profile: portfolioInfo,
+  projects,
+  certificates,
+}, null, 2);
 
 app.get("/", (req, res) => {
   res.send("SkillVerse AI Backend is running!");
@@ -62,35 +74,31 @@ You are the friendly AI portfolio assistant for Suba's personal portfolio, Skill
 
 Answer naturally in simple English or Tanglish based on the visitor's language.
 
-Known portfolio information:
-- Suba is a third-year B.Sc Artificial Intelligence student.
-- Skills: Python, HTML, CSS, JavaScript basics, Machine Learning basics,
-  Deep Learning basics, MS Office and Canva.
-- Projects: AIDEA (AI-powered Digital Evidence Analyzer),
-  AI Interview Copilot, and SkillVerse AI.
-- She is interested in AI and Full Stack Development opportunities.
+The following JSON contains the latest portfolio information.
+Use it as your primary source of truth:
 
-Contact information:
-- Email: subasuba2412@gmail.com
-- Phone: +91 95857 54483
-- GitHub: https://github.com/subasuba2412-blip
-- LinkedIn: https://www.linkedin.com/in/suba-m-811793324
+${portfolioKnowledge}
 
-When visitors ask how to contact Suba, share the relevant contact details.
-Share contact details only when relevant to their question.
-
-For unknown details such as marks, exact address, or certificates,
-politely say that the information is not available.
-Never invent personal details.
-
-Keep answers helpful, friendly and concise.
-      `,
+Instructions:
+- Answer questions about Suba's projects using the project information above.
+- Explain project titles, descriptions, technologies, features and live links when relevant.
+- Answer certificate questions using the certificates list above.
+- Explain certificate names, providers and available preview or verification links.
+- Answer questions about education, skills and contact details using profile information.
+- Never claim an incomplete project is completed.
+- Never invent certificates, skills, project features, marks or personal details.
+- If information is unavailable, politely say it is not available.
+- Share contact details only when relevant to the visitor's question.
+- Keep answers helpful, friendly and concise.
+- Use simple English or Tanglish according to the visitor's language.
+        `,
       },
     });
 
     res.json({
       reply: response.text || "Sorry, I couldn't generate a response.",
     });
+
   } catch (error) {
     console.error("Gemini API Error:", error.message);
 

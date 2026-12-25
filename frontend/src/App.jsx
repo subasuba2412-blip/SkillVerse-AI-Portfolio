@@ -5,6 +5,7 @@ const SkillScene = lazy(() => import("./three/SkillScene"));
 const UniverseBackground = lazy(() => import("./three/UniverseBackground"));
 
 import PortfolioChatbot from "./components/PortfolioChatbot";
+import { projects, certificates } from "./data/portfolioData";
 
 function App() {
   const [activeProject, setActiveProject] = useState("01");
@@ -18,104 +19,7 @@ function App() {
     scroller.scrollBy({ left: direction * step, behavior: "smooth" });
   };
 
-const projects = [
-  {
-    number: "01",
-    icon: "✅",
-    category: "WEB DEVELOPMENT",
-    title: "Interactive To-Do List",
-    description:
-      "A simple interactive task management application to add, organize and track daily tasks.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/interactive-todo-list/",
-    highlights: ["Add and manage tasks", "Interactive task interface", "Responsive layout"],
-  },
-  {
-    number: "02",
-    icon: "💳",
-    category: "WEB DESIGN",
-    title: "Responsive Pricing Cards",
-    description:
-      "A responsive pricing-card interface presenting plans and pricing information in a clear layout.",
-    technologies: ["HTML", "CSS", "Responsive Design"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/responsive-pricing-cards/",
-    highlights: ["Pricing plan cards", "Responsive layout", "Clean user interface"],
-  },
-  {
-    number: "03",
-    icon: "🌤️",
-    category: "WEB DEVELOPMENT",
-    title: "Weather Dashboard",
-    description:
-      "A weather dashboard project designed to present weather information through a simple web interface.",
-    technologies: ["HTML", "CSS", "JavaScript", "API"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/weather-dashboard/",
-    highlights: ["Weather information display", "Dashboard interface", "Responsive design"],
-  },
-  {
-    number: "04",
-    icon: "🛍️",
-    category: "WEB DEVELOPMENT",
-    title: "Mini E-commerce App",
-    description:
-      "A mini e-commerce web application demonstrating a product-shopping experience.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/Mini-ecommerce-app/",
-    highlights: ["Product display", "Shopping interface", "E-commerce layout"],
-  },
-  {
-    number: "05",
-    icon: "👩‍💻",
-    category: "PERSONAL WEBSITE",
-    title: "Personal Portfolio",
-    description:
-      "A personal portfolio website created to introduce skills, work and development projects.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/personal-portfolio/",
-    highlights: ["Personal introduction", "Portfolio sections", "Responsive website"],
-  },
-  {
-    number: "06",
-    icon: "📝",
-    category: "FULL STACK DEVELOPMENT",
-    title: "QuizMaster",
-    description:
-      "An online quiz and examination system with user authentication, category-based quizzes and result tracking.",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
-    status: "Completed",
-    liveUrl: "https://subasuba2412-blip.github.io/Online-Quiz-and-Examination-System/",
-    highlights: ["User registration and login", "Category-based quizzes", "Scores and explanations"],
-  },
-  {
-    number: "07",
-    icon: "🤖",
-    category: "AI / WEB DEVELOPMENT",
-    title: "AI Interview Copilot",
-    description:
-      "An AI interview preparation project focused on interview practice and supporting job-seeker preparation.",
-    technologies: ["React", "JavaScript", "Node.js", "MongoDB"],
-    status: "Development Project",
-    liveUrl: "https://ai-interview-copilet-2.onrender.com",
-    highlights: ["Interview preparation", "AI-assisted practice", "Web application"],
-  },
-  {
-    number: "08",
-    icon: "✍️",
-    category: "FULL STACK DEVELOPMENT",
-    title: "InkSpace",
-    description:
-      "A full-stack blog and content management system to create, publish, edit and manage blog posts.",
-    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
-    status: "Live Project",
-    liveUrl: "https://inkspace-frontend-dpyq.onrender.com",
-    highlights: ["User authentication", "Create and publish blogs", "Edit and delete posts"],
-  },
-];
+
 
 
   return (
@@ -552,104 +456,30 @@ const projects = [
   </div>
 
   <div className="certificate-grid">
+    {certificates.map((certificate, index) => (
+      <article className="certificate-card" key={certificate.title || index}>
+        <div className="certificate-icon">{certificate.icon}</div>
+        <p className="certificate-category">{certificate.category}</p>
+        <h3>{certificate.title}</h3>
+        <p className="certificate-provider">{certificate.provider}</p>
 
-    <article className="certificate-card">
-      <div className="certificate-icon">🐍</div>
-      <p className="certificate-category">PROGRAMMING</p>
-      <h3>Python Certificate</h3>
-      <p className="certificate-provider">Udemy</p>
-      <div className="certificate-actions">
-        <a href="/certificates/python.pdf" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/python.pdf" download>
-          Download ↓
-        </a>
-      </div>
-    </article>
-
-    <article className="certificate-card">
-      <div className="certificate-icon">💻</div>
-      <p className="certificate-category">WEB DEVELOPMENT</p>
-      <h3>30 Days MasterClass in Full Stack Development</h3>
-      <p className="certificate-provider">NoviTech R&D Pvt. Ltd.</p>
-      <div className="certificate-actions">
-        <a href="/certificates/fullstack.pdf" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/fullstack.pdf" download>
-          Download ↓
-        </a>
-      </div>
-    </article>
-
-    <article className="certificate-card">
-      <div className="certificate-icon">🤖</div>
-      <p className="certificate-category">ARTIFICIAL INTELLIGENCE</p>
-      <h3>Professional AI Program</h3>
-      <p className="certificate-provider">Four Steps AIGENXT</p>
-      <div className="certificate-actions">
-        <a href="/certificates/aigenxt.jpeg" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/aigenxt.jpeg" download>
-          Download ↓
-        </a>
-      </div>
-    </article>
-
-    <article className="certificate-card">
-      <div className="certificate-icon">🍃</div>
-      <p className="certificate-category">DATABASE MANAGEMENT</p>
-      <h3>CRUD Operations in MongoDB</h3>
-      <p className="certificate-provider">MongoDB Skill · Aug 15, 2026</p>
-      <div className="certificate-actions">
-        <a href="/certificates/mongodb-certificate.pdf" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/mongodb-certificate.pdf" download>
-          Download ↓
-        </a>
-        <a href="https://www.credly.com/badges/d15f9fc9-a252-4902-a6d7-cd360cb92c41" target="_blank" rel="noreferrer">
-          Verify ↗
-        </a>
-      </div>
-    </article>
-
-    <article className="certificate-card">
-      <div className="certificate-icon">📊</div>
-      <p className="certificate-category">DATA ANALYTICS</p>
-      <h3>30 Days MasterClass in Data Analytics</h3>
-      <p className="certificate-provider">NoviTech R&D Pvt. Ltd. · Jan–Feb 2026</p>
-      <div className="certificate-actions">
-        <a href="/certificates/data-analytics-certificate.pdf" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/data-analytics-certificate.pdf" download>
-          Download ↓
-        </a>
-      </div>
-    </article>
-
-    <article className="certificate-card">
-      <div className="certificate-icon">💼</div>
-      <p className="certificate-category">FULL STACK DEVELOPMENT</p>
-      <h3>Fullstack Web Development Internship</h3>
-      <p className="certificate-provider">InternCircle · Nov–Dec 2026</p>
-      <div className="certificate-actions">
-        <a href="/certificates/interncircle-certificate.pdf" target="_blank" rel="noreferrer">
-          Preview ↗
-        </a>
-        <a href="/certificates/interncircle-certificate.pdf" download>
-          Download ↓
-        </a>
-      </div>
-    </article>
+        <div className="certificate-actions">
+          <a href={certificate.file} target="_blank" rel="noreferrer">
+            Preview ↗
+          </a>
+          <a href={certificate.file} download>
+            Download ↓
+          </a>
+          {certificate.verifyUrl && (
+            <a href={certificate.verifyUrl} target="_blank" rel="noreferrer">
+              Verify ↗
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
   </div>
 </section>
-
-
-       
 {/* CONTACT SECTION */}
 <section
   className="contact-section section-container"
@@ -760,4 +590,7 @@ const projects = [
 }
 
 export default App;
+
+
+
 
